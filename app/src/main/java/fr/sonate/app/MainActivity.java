@@ -1,6 +1,7 @@
 package fr.sonate.app;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -14,11 +15,10 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.app.Activity;
 
 public class MainActivity extends Activity {
 
-    private static final String START_URL = "https://daeu-sonate.fr";
+    private static final String START_URL = "https://office.daeu-sonate.fr/auth/sign_in";
     private static final String HOST = "daeu-sonate.fr";
 
     private WebView web;
