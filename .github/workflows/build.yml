@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,10 +17,27 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Cle de signature stable
+        run: |
+          if [ ! -f sonate.keystore ]; then
+            keytool -genkeypair -v -keystore sonate.keystore -alias sonate \
+              -keyalg RSA -keysize 2048 -validity 12000 \
+              -storepass sonate2027 -keypass sonate2027 \
+              -dname "CN=Sonate, OU=DAEU, O=Sonate, L=Tours, C=FR"
+            git config user.name "sonate-bot"
+            git config user.email "sonate-bot@users.noreply.github.com"
+            git add sonate.keystore
+            git commit -m "Cle de signature stable"
+            git push
+          fi
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Copier l APK
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk out/Sonate.apk
       - uses: actions/upload-artifact@v4
         with:
           name: sonate-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: out/Sonate.apk
